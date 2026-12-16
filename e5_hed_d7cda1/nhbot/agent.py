@@ -3153,7 +3153,13 @@ class Agent:
 
         # corpse aging: eat.c taints at rotted = age / (10 + rn2(20)) > 5 (a cursed corpse gets +2) and
         # "rotten" (vomiting, passing out) from rotted > 3 -- 30 turns keeps clear of both
-        if self.blstats.time - age_turn >= jf_config.CORPSE_MAX_AGE and \
+        # WEAK+ relaxes to the taint boundary (worst case 5 * 29 = 145): a terminal camp whose fights ended
+        # ages every floor corpse out of the 30-turn gate (starvation next to lying corpses); taint/rotten
+        # are acceptable then vs starvation death (STARVING_EATS philosophy). HUNGRY and better keep 30.
+        corpse_max_age = jf_config.CORPSE_MAX_AGE
+        if self.blstats.hunger_state >= Hunger.WEAK:
+            corpse_max_age = jf_config.CORPSE_MAX_AGE_STARVE
+        if self.blstats.time - age_turn >= corpse_max_age and \
                 monster_id not in [MON.id_from_name('lizard'), MON.id_from_name('lichen')]:
             return False
 

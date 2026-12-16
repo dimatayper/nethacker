@@ -100,6 +100,11 @@ STARVE_MARGIN = 60
 WEAK_PRAYER_GAP = 1200
 # corpses older than this (turns since the kill) are not eaten (AutoAscend: 50; tainting starts above 50)
 CORPSE_MAX_AGE = 30
+# WEAK+ starvation-lane relaxation of CORPSE_MAX_AGE: eat.c taints at rotted = age / (10 + rn2(20)) > 5
+# (worst-case denominator 29 -> 5 * 29 = 145) and "rotten" (vomit/passing out) starts at rotted > 3.
+# At WEAK+ taint/rotten are acceptable vs starvation death next to lying corpses (STARVING_EATS philosophy);
+# tainted-corpses poisoning is TROUBLE_FOODPOIS, prayer-repairable. NOT_HUNGRY/HUNGRY keep CORPSE_MAX_AGE.
+CORPSE_MAX_AGE_STARVE = 145
 FAINT_ESTIMATE_MARGIN = 90
 # Gehennom (dive_logic.valley_step, valley_sneak, valley_retreat, gehennom_escape): walk the Valley of the Dead
 # to its '>' (fixed map in valley.py), digging through its three locked secret doors with the pick-axe; never
@@ -616,8 +621,9 @@ FAINT_GUARD_RADIUS = 4
 # ON (train 3.2, grind-food A047/A058/t32): 90 games 0.4025 vs 0.3964; in-lane losses 6 vs 10, failed prayers 3 vs 7 (was: False)
 FAINT_GUARD_IDLE = True
 FAINT_GUARD_IDLE_WEAK = 30
-# the reactive guard also in the rescue dive after a failed prayer (no idle hold there: the dive must go on)
-FAINT_GUARD_RESCUE = False
+# the reactive guard also in the rescue dive after a failed prayer; on the castle floor the idle hold joins it
+# (score banked and the prayer chain returns after PRAYER_FAILURE_WAIT -- a monster arriving coast-clear still kills)
+FAINT_GUARD_RESCUE = True
 # one-action hold strategies (Elbereth rest, water demon vigil, faint shelter/guard) repeat while their own
 # condition holds, instead of letting one step of a lower strategy run between two hold actions
 # (dive_logic._hold_loop)

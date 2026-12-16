@@ -1044,6 +1044,7 @@ class DiveLogic:
         self._medusa_cycles = 0            # MEDUSA_HOLE_CYCLE climbs off Medusa's level
         self._dug_holes = {}               # level key -> (y, x) of the last hole we fell through there
         self._dig_walk_blocked_until = -1  # turn until which DIG_ESCAPE doesn't walk to a dig square
+        self._bad_step_targets = set()     # (level key, (y, x)) dig squares whose go_to keeps panicking
         self._medusa_reroll_blocked_until = -1
         self._raven_levels = set()         # Medusa's level key once ravens were seen there (Medusa-3)
         self._raven_cycles = 0             # RAVEN_CYCLE climbs off the raven island
@@ -2140,7 +2141,11 @@ class DiveLogic:
         # a fast hitter (a leocrotta took a dive from 100 to 14 HP in 6 turns) can't be outrun: hide
         # behind Elbereth as soon as HP falls fast, not only below 40%
         falling = not resting and self._fast_hp_loss()
-        if (bl.hitpoints >= threshold * bl.max_hitpoints and not falling) or \
+        # mirror of the sibling rest gates (:1778): a WEAK hero must not rest here — resting on the
+        # engraving burns nutrition into the faint (eat.c newuhs faints instantly past WEAK), so the
+        # hero falls through to the eat/prayer lanes instead of starving on a dust glyph
+        if bl.hunger_state >= Hunger.WEAK or \
+                (bl.hitpoints >= threshold * bl.max_hitpoints and not falling) or \
                 agent.current_level().dungeon_number == GEHENNOM:
             self._elbereth_resting = False
             yield False
@@ -2385,8 +2390,11 @@ class DiveLogic:
             bl.time - self._guard_weak_since >= jf_config.FAINT_GUARD_IDLE_WEAK and not camp_only
         # ... and for a while after holding against a monster: the reactive guard let go when a werejackal
         # fled out of range, the bot walked off its Elbereth and fainted 10 turns later (gc-lf2 public s4)
+        # rescue holds idly on the castle floor too: score banked and the prayer chain returns after
+        # PRAYER_FAILURE_WAIT, so a monster arriving coast-clear during a faint still needs the Elbereth
         idle = jf_config.FAINT_GUARD_IDLE and (fainting or weak_long or bl.time < self._guard_hold_until) and \
-            not rescue_guard
+            (not rescue_guard or (self.castle.castle_key is not None and
+                                  agent.current_level().key() == self.castle.castle_key))
         if idle:
             level = agent.current_level()
             here = level.corpses_to_eat.get((y0, x0), {})
@@ -3746,6 +3754,13 @@ class DiveLogic:
             start = (agent.blstats.y, agent.blstats.x)
             try:
                 agent.go_to(*arg, max_steps=1)
+            except AgentPanic:
+                # the move panicked (a monster stood on the path): blacklist this dig square for
+                # the level -- before, the panic unwound the whole strategy chain, dig_first picked
+                # the same square again after the 5-turn block and paid ~30 HP per cycle
+                # (Medusa-3 blind: three identical 'Monster on a next tile' panics in 10 turns)
+                self._bad_step_targets.add((level.key(), arg))
+                raise
             finally:
                 # a monster in the way (the move panics): let the fight clear it for a few turns, as
                 # retreat_upstairs does
@@ -4967,7 +4982,8 @@ class DiveLogic:
         for y, x in zip(ys, xs):
             if agent.monster_tracker.monster_mask[y, x] or level.objects[y, x] in FALL_TRAPS or \
                     not self._diggable_spot(y, x, max_wet) or \
-                    (level.key(), (int(y), int(x))) in self._bad_dig_spots:
+                    (level.key(), (int(y), int(x))) in self._bad_dig_spots or \
+                    (level.key(), (int(y), int(x))) in self._bad_step_targets:
                 continue
             if min_exits and self._wet_neighbours(y, x) > 0 and \
                     self._crawl_exits(y, x, count_monsters=False) < min_exits:

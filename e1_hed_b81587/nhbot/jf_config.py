@@ -189,7 +189,7 @@ SCARE_KEEP = False
 # while diving, ItemPriority keeps food and then the passage candidates (potions/rings that may be levitation,
 # ...) ahead of the thrown weapons: 23 of 90 base games dropped potion types for good, mostly for daggers
 # and the dive's pick-axe/mattock
-KEEP_POTIONS = False
+KEEP_POTIONS = True
 # inside a shop that buys them, drop each unknown potion/ring/candidate boots, read the shopkeeper's offer
 # (base/2, or 3/8 of it) and decline: the price group narrows levitation to 1 of 5 potions / 1 of 7 rings.
 # PROTOTYPE, keep off: in power-sell1-jf16 a ring's offer worked (100 -> the 200 zm group) but no potion
