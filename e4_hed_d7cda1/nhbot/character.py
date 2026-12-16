@@ -293,10 +293,6 @@ class Character:
         # intrinsics from corpses (eat.c cpostfx), attrcurse takes them away: read by jf_config.SHOP_GUARD
         self.teleportitis = False
         self.teleport_control = False
-        # intrinsic poison resistance from a corpse (eat.c cpostfx POISON_RES), read by jf_config.POISON_RES_EAT so
-        # it stops routing to safe resistance corpses once we have it; an extrinsic-only source (a worn ring) prints
-        # nothing and is not tracked here, so that case just keeps eating a free, risk-free corpse for no benefit
-        self.poison_resistant = False
         # intrinsic telepathy from a floating eye corpse (eat.c cpostfx), lost to sit.c attrcurse: read by
         # jf_config.FEYE_TELE (an extrinsic source -- helm of telepathy, amulet of ESP -- prints nothing and is not seen)
         self.telepathic = False
@@ -323,15 +319,6 @@ class Character:
         if 'You feel in control of yourself' in msg or 'centered in your personal space' in msg:
             self.teleport_control = True
 
-    def _track_poison_resistance(self, msg):
-        # eat.c cpostfx POISON_RES: 'You feel healthy.' from a fresh grant, 'You feel especially healthy.' if we
-        # already had it from another (extrinsic) source -- https://nethackwiki.com/wiki/Poison_resistance .
-        # It is permanent once gained (no attrcurse message removes it), so this only ever turns True
-        if 'You feel healthy' in msg or 'You feel especially healthy' in msg:
-            if not self.poison_resistant:
-                self.agent.log('INTRINSIC poison resistance')
-            self.poison_resistant = True
-
     _WERE_KIND = re.compile(r'\bwere(rat|jackal|wolf)\b')
     _TURN_INTO_WERE = re.compile(r'You turn into an? were(rat|jackal|wolf)!')
 
@@ -344,7 +331,6 @@ class Character:
                 self.is_lycanthrope = False
             self._track_teleport(self.agent.message)
             self._track_telepathy(self.agent.message)
-            self._track_poison_resistance(self.agent.message)
             return
         # every message since the last update: infections and changes happen inside atomic operations
         # (fights, searches), and the old check of the last message alone missed some of them
@@ -356,7 +342,6 @@ class Character:
         msg = ' '.join(history[start:] + [self.agent.message])
         self._track_teleport(msg)
         self._track_telepathy(msg)
-        self._track_poison_resistance(msg)
         # infected while fainted or asleep the message is 'You dream that you feel feverish.' (75 of 591
         # infections in the dev runs): the old exact match never saw it, so no cure prayer came and the
         # bot went on eating jackal corpses (jf25 s10: 'You cannibal!', Luck -2..-5, next prayer failed)

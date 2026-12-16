@@ -1368,15 +1368,6 @@ SQUEEZE_REFUSED_TURNS = 100
 WATCHDOG_STREAK = 5
 WATCHDOG_WINDOW = 30
 WATCHDOG_WAIT = 20
-# hypothesis: a few corpses (centipede, cave spider, blue jelly, brown/red mold, quasit, shrieker, quivering blob)
-# are both risk-free to eat and grant intrinsic poison resistance (eat.c cpostfx POISON_RES), which stops a bitten/
-# stung death outright instead of just lowering its odds; today we only eat them incidentally while already hungry
-# and standing on the tile, so a hero can go a whole game without ever picking one up (parent-eval: 1/60 games
-# 'poisoned by a cobra', killer bee and guardian naga kills also poison-flagged). Route to one within POISON_RES_DIST
-# steps whenever we are not yet poison resistant, regardless of hunger, like CLAIM_CORPSES does for fresh kills
-# sources: https://nethackwiki.com/wiki/Poison_resistance , https://nethackwiki.com/wiki/Corpse
-POISON_RES_EAT = True
-POISON_RES_DIST = 3
 
 # GRIND_SESSILE (off, robustness-audit lane; ledger B020): a mold/jelly/floating eye/gas spore we bump into ('Monster on
 # a next tile') is remembered in the grind too (SESSILE_MEMORY runs only while diving), and the grind forgets it once

@@ -258,42 +258,12 @@ class KnownItemsGuard:
             # striking (no bounce) and the other plans stay open.
             ray_ok = self._free_run_behind(target, dy, dx) >= jf_config.RAY_CRIT_RUN
         name = getattr(target[3], 'mname', '?')
-        # Rescue utility includes control, not just HP damage. Lightning can
-        # still blind an electricity-resistant target, so leave elemental
-        # admission alone. Reject only proven innate primary failure; retain
-        # uncertainty, hidden defenses and inherited saving-throw behavior.
-        prop = getattr(getattr(agent, 'character', None), 'prop', None)
-        reliable = (prop is not None and hasattr(prop, 'blind') and
-                    hasattr(prop, 'hallu') and not prop.blind and not prop.hallu)
-        def primary_failure(kind):
-            if not reliable:
-                return False
-            if kind == 'sleep':
-                return bool(int(getattr(target[3], 'mresists', 0) or 0) & castle_power.MR_SLEEP)
-            if kind == 'striking':
-                return castle_power.zap_effect(target[3], kind) == 0
-            if kind == 'death':
-                return (getattr(target[3], 'mname', '') == 'Death' or
-                        castle_power.zap_effect(target[3], kind) == 0)
-            return False
-        def rescue_wand(names):
-            for kind in names:
-                item, actual = mino._wand((kind,))
-                if item is not None and not primary_failure(kind):
-                    return item, actual
-            return None, None
-        wand, wname = rescue_wand(('sleep',))
+        wand, wname = mino._wand(('sleep',))
         if wand is None and critical:
             wand, wname = mino._sleep_or_death(), 'sleep or death'
-            # An engraved pair may be used only if at least one possible
-            # primary action is not proven futile. No inferred type or charge.
-            if wand is not None:
-                possibilities = tuple(getattr(obj, 'name', None) for obj in wand.objs)
-                if possibilities and all(primary_failure(kind) for kind in possibilities):
-                    wand = None
         if wand is not None and ray_ok:
             yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
-        wand, _ = rescue_wand(('striking',))
+        wand, _ = mino._wand(('striking',))
         if wand is not None:
             yield ('zap', (wand, direction, target), f'known striking at the {name}')
         # RAY_BOUNCE_FIX: cold and fire are rays too -- with a wall close behind the target the bolt bounces back
@@ -301,15 +271,15 @@ class KnownItemsGuard:
         # A Valkyrie resists cold; otherwise these need the same free run as the other rays, even when critical.
         safe_run = not jf_config.RAY_BOUNCE_FIX or \
             self._free_run_behind(target, dy, dx) >= jf_config.KNOWN_ITEMS_RAY_RUN
-        wand, _ = rescue_wand(('cold',))
+        wand, _ = mino._wand(('cold',))
         if wand is not None and not dive.cold_reserved(wand) and \
                 (safe_run or getattr(agent.character, 'role', None) == getattr(agent.character, 'VALKYRIE', -1)):
             yield ('zap', (wand, direction, target), f'known cold at the {name}')
-        wand, _ = rescue_wand(('fire',))
+        wand, _ = mino._wand(('fire',))
         if wand is not None and safe_run:
             yield ('zap', (wand, direction, target), f'known fire at the {name}')
         if ray_ok:
-            wand, wname = rescue_wand(('lightning', 'magic missile'))
+            wand, wname = mino._wand(('lightning', 'magic missile'))
             if wand is not None:
                 yield ('zap', (wand, direction, target), f'known {wname} at the {name}')
 
@@ -324,7 +294,7 @@ class KnownItemsGuard:
         if not jf_config.KNOWN_ITEMS or not self._in_scope():
             return None
         danger = self._danger()
-        if danger is None:
+        if danger is None or self.mino._prayer_first():
             return None
         turn = self.agent.blstats.time
         for plan in self._candidates(*danger):

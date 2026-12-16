@@ -1008,12 +1008,6 @@ def _castle_gamble_step(agent):
         if prop.confusion:
             _read_trigger(agent, tele_scrolls(agent)[0], 'castle gamble: teleport scroll read confused')
             return True
-        if not tc_known(agent) and not _wish_route_pending(agent):
-            # The lift plan gave up and, by this function's own premise, dying here costs nothing and an
-            # uncontrolled level teleport only goes up: a held teleport scroll is the gamble exit, not a scroll
-            # to save for the controlled jump we will never get here.
-            _read_trigger(agent, tele_scrolls(agent)[0], 'castle gamble: held teleport scroll as exit')
-            return True
         if _get_confused(agent, 'castle gamble'):
             return True
     # 3b. TC known, uncursed teleport scrolls, no confusion: water of unknown BUC is unholy 1 time in 8

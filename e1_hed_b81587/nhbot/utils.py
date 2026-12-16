@@ -14,10 +14,6 @@ from .strategy import Strategy
 def bfs(y, x, *, walkable, walkable_diagonally, can_squeeze):
     dis = np.zeros(walkable.shape, dtype=np.int32)
     dis[:] = -1
-    # unguarded start coords wrote/read out of bounds (dis[y, x], walkable_diagonally[y, x] below),
-    # corrupting the heap and killing the process in GC thousands of turns later (~3% of episodes)
-    if not (0 <= y < walkable.shape[0] and 0 <= x < walkable.shape[1]):
-        return dis
     dis[y, x] = 0
 
     buf = np.zeros((walkable.shape[0] * walkable.shape[1], 2), dtype=np.uint32)

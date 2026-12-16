@@ -1418,11 +1418,7 @@ class CastlePassage:
         msg = agent.message
         if 'swings itself around you' in msg or 'cannot escape from' in msg:
             self._held_turn = agent.blstats.time
-        # the hold-response window must cover CFP_EEL's whole hold budget: held_elbereth waits for a scared holder
-        # to let go for up to cfp_held_wait 8 turns, and those waiting search turns write no 'cannot escape' to
-        # refresh _held_turn -- a 3-turn window abandoned the wait while we were still held ('drowned in a moat
-        # by a giant eel', castle-c2 seed 3)
-        if self._held_turn is not None and agent.blstats.time - self._held_turn <= 8:
+        if self._held_turn is not None and agent.blstats.time - self._held_turn <= 3:
             if jf_config.CFP_EEL:
                 # castle-first-pass: on foot a held hero writes Elbereth (the holder lets go), see castle_cross
                 from . import castle_cross

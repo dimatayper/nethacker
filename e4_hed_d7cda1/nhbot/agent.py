@@ -3161,16 +3161,6 @@ class Agent:
 
     RESERVE_CORPSE_IDS = frozenset(MON.id_from_name(n) for n in ('lichen', 'lizard'))
 
-    # POISON_RES_EAT: corpses that grant poison resistance (eat.c cpostfx POISON_RES) and are themselves
-    # neither poisonous nor acidic (mflags1 has no M1_POIS/M1_ACID, confirmed against the bundled permonst
-    # data) nor otherwise excluded by _is_corpse_editable (no stun/hallucination/polymorph/cannibalism
-    # flags) -- https://nethackwiki.com/wiki/Corpse , https://nethackwiki.com/wiki/Poison_resistance .
-    # Left out: unicorn corpses (eating one of our own alignment is a bad act), golden naga (spellcaster,
-    # rarer/deeper), naga hatchlings and pyrolisk/red naga/flesh golem (rarer, more conditional kills)
-    POISON_RES_CORPSE_IDS = frozenset(MON.id_from_name(n) for n in (
-        'centipede', 'cave spider', 'blue jelly', 'brown mold', 'red mold', 'quasit', 'shrieker',
-        'quivering blob'))
-
     def carried_reserve_corpses(self):
         return sum(item.count for item in flatten_items(self.inventory.items)
                    if item.is_corpse() and item.monster_id in self.RESERVE_CORPSE_IDS)
@@ -3243,9 +3233,8 @@ class Agent:
 
     @utils.debug_log('eat_corpses_from_ground')
     @Strategy.wrap
-    def eat_corpses_from_ground(self, only_below_me=True, max_dist=None, max_age=None, monster_ids=None):
+    def eat_corpses_from_ground(self, only_below_me=True, max_dist=None, max_age=None):
         # max_dist / max_age (CLAIM_CORPSES): only fresh corpses a few steps away
-        # monster_ids (POISON_RES_EAT): restrict to a specific whitelist instead of every editable corpse
         if jf_config.PET_HUNGER_FIX and self.blstats.time <= self._pet_starving_until and \
                 self.blstats.hunger_state < Hunger.WEAK:
             yield False   # our starving pet bites us until it eats (see jf_config.PET_HUNGER_FIX)
@@ -3261,8 +3250,6 @@ class Agent:
             for monster_id, corpse_age in corpse_mapping.items():
                 if level.shop[y, x]:
                     continue
-                if monster_ids is not None and monster_id not in monster_ids:
-                    continue
                 if self.reserve_corpse(monster_id):
                     continue
                 if self._is_corpse_editable(monster_id, corpse_age):
@@ -3274,8 +3261,6 @@ class Agent:
                     continue
                 for monster_id, corpse_age in corpse_mapping.items():
                     if level.shop[y, x]:
-                        continue
-                    if monster_ids is not None and monster_id not in monster_ids:
                         continue
                     if max_age is not None and self.blstats.time - corpse_age > max_age:
                         continue

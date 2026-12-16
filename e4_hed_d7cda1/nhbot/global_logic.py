@@ -1021,12 +1021,6 @@ class GlobalLogic:
                 .condition(lambda: jf_config.DIVE_EAT and self.dive.diving and not self.agent.prayer_failed and
                            self.agent.blstats.hunger_state >= Hunger.HUNGRY and
                            self.dive.edible_corpse_within(jf_config.DIVE_EAT_RADIUS)),
-                # POISON_RES_EAT: a free, risk-free intrinsic is worth a short detour regardless of hunger --
-                # unlike the other entries here it keeps looking once we are fed, until we actually have it
-                self.agent.eat_corpses_from_ground(only_below_me=False, max_dist=jf_config.POISON_RES_DIST,
-                                                   monster_ids=self.agent.POISON_RES_CORPSE_IDS).every(3)
-                .condition(lambda: jf_config.POISON_RES_EAT and not self.agent.character.poison_resistant and
-                           self.agent.blstats.hitpoints >= 0.5 * self.agent.blstats.max_hitpoints),
                 # STF_FOOD (eL1fe 9b1e820): a Healer's stone to flesh makes a boulder in view a meal before the
                 # pack's food is eaten; with jf_config.STF_FOOD off it yields False at once
                 self.agent.stone_to_flesh_food().every(3),

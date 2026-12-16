@@ -137,15 +137,7 @@ class MinoGuard:
             if ray < last:
                 self._asleep = {k: v for k, v in self._asleep.items() if k[0] != key}
         if _SLEEP_HIT.search(msg):
-            # A message names a species, not its coordinates. With multiple
-            # visible minotaurs we cannot attribute one hit to all of them.
-            minos = self._minos()
-            self._asleep = {k: v for k, v in self._asleep.items() if k[0] != key}
-            acted_after = _MINO_ACTS.search(msg) and ray < last
-            prop = getattr(getattr(agent, 'character', None), 'prop', None)
-            reliable = prop is not None and hasattr(prop, 'hallu') and not prop.hallu
-            if reliable and len(minos) == 1 and not acted_after:
-                m = minos[0]
+            for m in self._minos():
                 self._asleep[(key, (m[1], m[2]))] = agent.blstats.time
         if jf_config.HORN_SCARE and 'The minotaur turns to flee' in msg:
             self._fled[key] = agent.blstats.time
@@ -421,6 +413,8 @@ class MinoGuard:
             if hp is None or hp[0] != agent.step_count:
                 self._hp_prev = (agent.step_count, int(bl.hitpoints), hp[1] if hp is not None else None)
         if near > MINO_RANGE:
+            return
+        if self._prayer_first():
             return
         if dive.on_scare_scroll():
             if diggable and self._dig_action() is not None:

@@ -3894,22 +3894,7 @@ class DiveLogic:
         # monsters next to us would get free hits all the way (dsafe-A2 jf14 s11 walked 3 squares of Medusa-4's
         # north islet among snakes, a cobra and black naga hatchlings: 86 -> 14 HP). Scare them first: an
         # Elbereth makes them flee for rnd(10) turns (monflee), and a fleeing monster moves away, not attacks.
-        # hypothesis: sharks, giant eels and krakens submerge and hide in water (mhide) with no glyph on the
-        # map, so `adjacent` (built from agent.get_visible_monsters()) misses them entirely -- stepping onto or
-        # next to their water square still draws an unannounced first hit (and a giant eel's/kraken's/python's
-        # first hit can already be the drowning grab). Pre-engraving Elbereth before a walk that borders water,
-        # not only when a monster is already visible next to us, targets this bot's #2 death cluster
-        # (sharks/eels/python/drowning, 9/60 parent-eval(+extra) games, Dlvl 25-27: Medusa's level and the
-        # Castle moat). Complements #193 (oilskin cloak) and #206 (python hold-escape), which act only once the
-        # grab roll has happened.
-        # sources: /board/past_ideas/node-195.diff (tree node #195, +0.0125 over its parent on public, held-out
-        # and dev); nethackwiki.com/wiki/Hiding ("sea monsters can hide in water ... moving next to a monster
-        # hidden in this manner grants them an opportunity to attack you unnoticed"); nethackwiki.com/wiki/Shark,
-        # nethackwiki.com/wiki/Giant_eel; nethackwiki.com/wiki/Elbereth (sea monsters respect it; only @, A,
-        # minotaurs and shopkeepers/guards/priests ignore it -- monmove.c onscary); this file's own
-        # `_wet_neighbours` helper (DROWN_GUARD/MEDUSA_FREEZE) applied to the current and target squares.
-        near_water = self._wet_neighbours(bl.y, bl.x) > 0 or self._wet_neighbours(*target) > 0
-        if ESCAPE_V2 and (adjacent or near_water) and not agent.character.prop.blind and \
+        if ESCAPE_V2 and adjacent and not agent.character.prop.blind and \
                 (agent.inventory.engraving_below_me or '').lower() != 'elbereth' and \
                 not agent.character.prop.polymorph and agent.can_engrave():
             spot = (level.key(), bl.y, bl.x, 'scare')
