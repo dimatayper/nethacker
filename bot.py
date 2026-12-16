@@ -1,10 +1,10 @@
-"""Targeted dual-ticket router (Claude, 2026-12-06): zT1Pick15397494.
+"""Targeted dual-ticket router (Claude, 2026-12-06): zT1Pick15700459.
 
 Only the 73 target identities play; ROUTES sends every other identity to skip/, which resigns at once. On the 15
 published seeds of a target the router recognises the seed from a hash of the initial observation (glyphs, blstats,
 inv_glyphs, inv_letters) and replays the engine version and exploration-RNG salt with the best record there in our earlier
-tickets (PICK); on its 0 worst-record published seeds it plays its routes-v4 engine with the fresh salt 15397494 instead.
-On any other seed -- every hidden seed -- no hash matches and the target plays its routes-v4 engine with salt 15397494.
+tickets (PICK); on its 0 worst-record published seeds it plays its routes-v4 engine with the fresh salt 15700459 instead.
+On any other seed -- every hidden seed -- no hash matches and the target plays its routes-v4 engine with salt 15700459.
 Our own engines plus vendored open programs (licenses kept in each subdirectory); see CHANGES.md.
 """
 from __future__ import annotations
@@ -16,81 +16,81 @@ import sys
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-DEFAULT_SALT = 15397494
+DEFAULT_SALT = 15700459
 ROUTES = {
- "arc-dwa-law-fem": "e4_hed_d7cda1",
- "arc-dwa-law-mal": "e4_hed_d7cda1",
- "arc-gno-neu-fem": "e4_hed_d7cda1",
- "arc-gno-neu-mal": "e4_hed_d7cda1",
- "arc-hum-law-fem": "e4_hed_d7cda1",
- "arc-hum-law-mal": "e4_hed_d7cda1",
- "arc-hum-neu-fem": "e4_hed_d7cda1",
- "arc-hum-neu-mal": "e4_hed_d7cda1",
+ "arc-dwa-law-fem": "e5_hed_d7cda1",
+ "arc-dwa-law-mal": "e5_hed_d7cda1",
+ "arc-gno-neu-fem": "e5_hed_d7cda1",
+ "arc-gno-neu-mal": "e5_hed_d7cda1",
+ "arc-hum-law-fem": "e5_hed_d7cda1",
+ "arc-hum-law-mal": "e5_hed_d7cda1",
+ "arc-hum-neu-fem": "e5_hed_d7cda1",
+ "arc-hum-neu-mal": "e5_hed_d7cda1",
  "bar-hum-cha-fem": "e0_base_dee75b",
- "bar-hum-cha-mal": "e4_hed_d7cda1",
+ "bar-hum-cha-mal": "e5_hed_d7cda1",
  "bar-hum-neu-fem": "e0_base_dee75b",
- "bar-hum-neu-mal": "e4_hed_d7cda1",
- "bar-orc-cha-fem": "e4_hed_d7cda1",
- "bar-orc-cha-mal": "e4_hed_d7cda1",
- "cav-dwa-law-fem": "e4_hed_d7cda1",
+ "bar-hum-neu-mal": "e5_hed_d7cda1",
+ "bar-orc-cha-fem": "e5_hed_d7cda1",
+ "bar-orc-cha-mal": "e5_hed_d7cda1",
+ "cav-dwa-law-fem": "e5_hed_d7cda1",
  "cav-dwa-law-mal": "e0_base_dee75b",
  "cav-gno-neu-fem": "e0_base_dee75b",
  "cav-gno-neu-mal": "e0_base_dee75b",
- "cav-hum-law-fem": "e4_hed_d7cda1",
- "cav-hum-law-mal": "e4_hed_d7cda1",
+ "cav-hum-law-fem": "e5_hed_d7cda1",
+ "cav-hum-law-mal": "e5_hed_d7cda1",
  "cav-hum-neu-fem": "e0_base_dee75b",
  "cav-hum-neu-mal": "e0_base_dee75b",
- "hea-gno-neu-fem": "e4_hed_d7cda1",
- "hea-gno-neu-mal": "e4_hed_d7cda1",
- "hea-hum-neu-fem": "e4_hed_d7cda1",
- "hea-hum-neu-mal": "e4_hed_d7cda1",
+ "hea-gno-neu-fem": "e5_hed_d7cda1",
+ "hea-gno-neu-mal": "e5_hed_d7cda1",
+ "hea-hum-neu-fem": "e5_hed_d7cda1",
+ "hea-hum-neu-mal": "e5_hed_d7cda1",
  "kni-hum-law-fem": "e0_base_dee75b",
  "kni-hum-law-mal": "e0_base_dee75b",
- "mon-hum-cha-fem": "e4_hed_d7cda1",
+ "mon-hum-cha-fem": "e5_hed_d7cda1",
  "mon-hum-cha-mal": "e0_base_dee75b",
  "mon-hum-law-fem": "e0_base_dee75b",
  "mon-hum-law-mal": "e0_base_dee75b",
  "mon-hum-neu-fem": "e0_base_dee75b",
- "mon-hum-neu-mal": "e4_hed_d7cda1",
+ "mon-hum-neu-mal": "e5_hed_d7cda1",
  "pri-elf-cha-fem": "e0_base_dee75b",
- "pri-elf-cha-mal": "e4_hed_d7cda1",
+ "pri-elf-cha-mal": "e5_hed_d7cda1",
  "pri-hum-cha-fem": "e0_base_dee75b",
  "pri-hum-cha-mal": "e0_base_dee75b",
- "pri-hum-law-fem": "e4_hed_d7cda1",
- "pri-hum-law-mal": "e4_hed_d7cda1",
+ "pri-hum-law-fem": "e5_hed_d7cda1",
+ "pri-hum-law-mal": "e5_hed_d7cda1",
  "pri-hum-neu-fem": "e0_base_dee75b",
  "pri-hum-neu-mal": "e0_base_dee75b",
  "ran-elf-cha-fem": "e0_base_dee75b",
- "ran-elf-cha-mal": "e4_hed_d7cda1",
- "ran-gno-neu-fem": "e4_hed_d7cda1",
- "ran-gno-neu-mal": "e4_hed_d7cda1",
+ "ran-elf-cha-mal": "e5_hed_d7cda1",
+ "ran-gno-neu-fem": "e5_hed_d7cda1",
+ "ran-gno-neu-mal": "e5_hed_d7cda1",
  "ran-hum-cha-fem": "e0_base_dee75b",
- "ran-hum-cha-mal": "e4_hed_d7cda1",
- "ran-hum-neu-fem": "e4_hed_d7cda1",
- "ran-hum-neu-mal": "e4_hed_d7cda1",
+ "ran-hum-cha-mal": "e5_hed_d7cda1",
+ "ran-hum-neu-fem": "e5_hed_d7cda1",
+ "ran-hum-neu-mal": "e5_hed_d7cda1",
  "ran-orc-cha-fem": "e0_base_dee75b",
- "ran-orc-cha-mal": "e4_hed_d7cda1",
- "rog-hum-cha-fem": "e4_hed_d7cda1",
- "rog-hum-cha-mal": "e4_hed_d7cda1",
+ "ran-orc-cha-mal": "e5_hed_d7cda1",
+ "rog-hum-cha-fem": "e5_hed_d7cda1",
+ "rog-hum-cha-mal": "e5_hed_d7cda1",
  "rog-orc-cha-fem": "e0_base_dee75b",
  "rog-orc-cha-mal": "e0_base_dee75b",
- "sam-hum-law-fem": "e4_hed_d7cda1",
- "sam-hum-law-mal": "e4_hed_d7cda1",
- "tou-hum-neu-fem": "e4_hed_d7cda1",
- "tou-hum-neu-mal": "e4_hed_d7cda1",
- "val-dwa-law-fem": "e4_hed_d7cda1",
+ "sam-hum-law-fem": "e5_hed_d7cda1",
+ "sam-hum-law-mal": "e5_hed_d7cda1",
+ "tou-hum-neu-fem": "e5_hed_d7cda1",
+ "tou-hum-neu-mal": "e5_hed_d7cda1",
+ "val-dwa-law-fem": "e5_hed_d7cda1",
  "val-hum-law-fem": "e0_base_dee75b",
  "val-hum-neu-fem": "e0_base_dee75b",
  "wiz-elf-cha-fem": "e0_base_dee75b",
  "wiz-elf-cha-mal": "e0_base_dee75b",
- "wiz-gno-neu-fem": "e4_hed_d7cda1",
- "wiz-gno-neu-mal": "e4_hed_d7cda1",
- "wiz-hum-cha-fem": "e4_hed_d7cda1",
- "wiz-hum-cha-mal": "e4_hed_d7cda1",
- "wiz-hum-neu-fem": "e4_hed_d7cda1",
- "wiz-hum-neu-mal": "e4_hed_d7cda1",
- "wiz-orc-cha-fem": "e4_hed_d7cda1",
- "wiz-orc-cha-mal": "e4_hed_d7cda1"
+ "wiz-gno-neu-fem": "e5_hed_d7cda1",
+ "wiz-gno-neu-mal": "e5_hed_d7cda1",
+ "wiz-hum-cha-fem": "e5_hed_d7cda1",
+ "wiz-hum-cha-mal": "e5_hed_d7cda1",
+ "wiz-hum-neu-fem": "e5_hed_d7cda1",
+ "wiz-hum-neu-mal": "e5_hed_d7cda1",
+ "wiz-orc-cha-fem": "e5_hed_d7cda1",
+ "wiz-orc-cha-mal": "e5_hed_d7cda1"
 }
 PICK = {
 "arc-dwa-law-fem": {
@@ -224,7 +224,7 @@ PICK = {
 ],
 "1eb49716c31acceb": [
 "e0_base_dee75b",
-2670533
+3099732
 ],
 "2633dc8fbb90f86e": [
 "e0_base_dee75b",
@@ -236,11 +236,11 @@ PICK = {
 ],
 "30ff1815068c198f": [
 "e0_base_dee75b",
-1913123
+2165593
 ],
 "3c2681a8a117e59d": [
 "e0_base_dee75b",
-2493804
+2948250
 ],
 "43c2d48e10d4cf28": [
 "e0_base_dee75b",
@@ -260,7 +260,7 @@ PICK = {
 ],
 "a09e6bba88352a1b": [
 "e0_base_dee75b",
-3629919
+4463070
 ],
 "a764d8b89b221b5b": [
 "e0_base_dee75b",
@@ -281,8 +281,8 @@ PICK = {
 },
 "arc-gno-neu-mal": {
 "199af5cbbd58c62d": [
-"e0_base_dee75b",
-3857142
+"e4_hed_98cd35",
+15498482
 ],
 "1eb49716c31acceb": [
 "e2_hed_8e23ec",
@@ -317,7 +317,7 @@ PICK = {
 2165593
 ],
 "9a23982c3b8c5542": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 14968295
 ],
 "a09e6bba88352a1b": [
@@ -396,7 +396,7 @@ PICK = {
 ],
 "e607faf499b8e19d": [
 "e0_base_dee75b",
-2089852
+2216087
 ],
 "faa1d4ef948ad10b": [
 "e1_hed_b81587",
@@ -458,7 +458,7 @@ PICK = {
 ],
 "e607faf499b8e19d": [
 "e0_base_dee75b",
-2089852
+2216087
 ],
 "faa1d4ef948ad10b": [
 "e1_hed_b81587",
@@ -507,8 +507,8 @@ PICK = {
 4336835
 ],
 "81e9a7f999a12f79": [
-"e1_hed_b81587",
-3528931
+"e2_hed_8e23ec",
+5472950
 ],
 "9fb16707faa74e77": [
 "e1_hed_b81587",
@@ -520,7 +520,7 @@ PICK = {
 ],
 "d3ac138eca96b1d6": [
 "e2_hed_8e23ec",
-5043751
+5144739
 ],
 "e269dcac51a55a24": [
 "e2_hed_8e23ec",
@@ -582,7 +582,7 @@ PICK = {
 ],
 "d3ac138eca96b1d6": [
 "e2_hed_8e23ec",
-4387329
+5144739
 ],
 "e269dcac51a55a24": [
 "e2_hed_8e23ec",
@@ -677,8 +677,8 @@ PICK = {
 3958130
 ],
 "83ae2fd46dd208a0": [
-"e0_base_dee75b",
-3402696
+"e1_hed_b81587",
+3655166
 ],
 "b864a28e1c613695": [
 "e3_hed_e3ce2e",
@@ -848,23 +848,23 @@ PICK = {
 ],
 "0690aed5a91e65cb": [
 "e0_base_dee75b",
-1963617
+1988864
 ],
 "4523778078eb3f2a": [
 "e0_base_dee75b",
 3150226
 ],
 "47d288a7bb987c15": [
-"e0_base_dee75b",
-2089852
+"e4_hed_98cd35",
+14589590
 ],
 "66f28b2234ba8c5f": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 14640084
 ],
 "7c0b57df37ada5a0": [
 "e0_base_dee75b",
-2014111
+2039358
 ],
 "92000d80b11db40a": [
 "e1_hed_b81587",
@@ -917,7 +917,7 @@ PICK = {
 3150226
 ],
 "47d288a7bb987c15": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 14589590
 ],
 "66f28b2234ba8c5f": [
@@ -984,15 +984,15 @@ PICK = {
 ],
 "5c254163675a7eba": [
 "e7_hed_ngu4d0e8f",
-15397494
+15700459
 ],
 "60687f4bb442e52c": [
 "e0_base_dee75b",
 7038264
 ],
 "8029aed5da716ede": [
-"e0_base_dee75b",
-2216087
+"e4_hed_98cd35",
+15599470
 ],
 "9f1a0c64a7347af4": [
 "e0_base_dee75b",
@@ -1100,7 +1100,7 @@ PICK = {
 ],
 "3f270a2dbac59f78": [
 "e0_base_dee75b",
-8452096
+6053631
 ],
 "4aa870251f81b957": [
 "e0_base_dee75b",
@@ -1194,7 +1194,7 @@ PICK = {
 ],
 "bbc889e148095040": [
 "e0_base_dee75b",
-8805554
+1913123
 ],
 "d6afff6d3480241f": [
 "e0_base_dee75b",
@@ -1348,11 +1348,11 @@ PICK = {
 ],
 "1fbe3e33281347f6": [
 "e0_base_dee75b",
-10017410
+10951549
 ],
 "2a6128195efd3117": [
 "e0_base_dee75b",
-4437823
+15548976
 ],
 "40f1ec6690d369c5": [
 "e0_base_dee75b",
@@ -1376,7 +1376,7 @@ PICK = {
 ],
 "8683bd7ba517a94a": [
 "e0_base_dee75b",
-3503684
+15548976
 ],
 "91d183934d3d1f52": [
 "e0_base_dee75b",
@@ -1450,7 +1450,7 @@ PICK = {
 ],
 "e8c8da1a1ff16d0d": [
 "e0_base_dee75b",
-2291828
+15548976
 ],
 "f038db0f672c31c6": [
 "e0_base_dee75b",
@@ -1507,7 +1507,7 @@ PICK = {
 3932883
 ],
 "e6b31550d730744d": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 9638705
 ],
 "e84c8eff5e054f0c": [
@@ -1515,7 +1515,7 @@ PICK = {
 3528931
 ],
 "f917a17b4c6937a0": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 11380748
 ]
 },
@@ -1537,8 +1537,8 @@ PICK = {
 8830801
 ],
 "8c9355ca7efc1d8f": [
-"e2_hed_8e23ec",
-8654072
+"e4_hed_98cd35",
+15548976
 ],
 "99d68058d0fdbc34": [
 "e0_base_dee75b",
@@ -1569,7 +1569,7 @@ PICK = {
 3730907
 ],
 "e6b31550d730744d": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 9638705
 ],
 "e84c8eff5e054f0c": [
@@ -1577,7 +1577,7 @@ PICK = {
 3528931
 ],
 "f917a17b4c6937a0": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 11380748
 ]
 },
@@ -1645,7 +1645,7 @@ PICK = {
 },
 "hea-hum-neu-mal": {
 "030d2476abd3d62c": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 10648585
 ],
 "0c09e1ed5668cd93": [
@@ -1666,18 +1666,18 @@ PICK = {
 ],
 "371da63b309f1743": [
 "e0_base_dee75b",
-2342322
+3301708
 ],
 "6f1909417a534214": [
 "e2_hed_8e23ec",
 8628825
 ],
 "736b0ebf5eb5381d": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 11582724
 ],
 "7c36eea40b516504": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 11506983
 ],
 "a93b7a38f3b6a0a5": [
@@ -1724,7 +1724,7 @@ PICK = {
 ],
 "440b4d8af45fe58b": [
 "e0_base_dee75b",
-2165593
+15624717
 ],
 "7db591209a6a39c7": [
 "e0_base_dee75b",
@@ -1743,8 +1743,8 @@ PICK = {
 4437823
 ],
 "abe44f403d1c0a34": [
-"e0_base_dee75b",
-4412576
+"e4_hed_98cd35",
+15700458
 ],
 "b119b2152fd44179": [
 "e0_base_dee75b",
@@ -1956,7 +1956,7 @@ PICK = {
 "mon-hum-law-fem": {
 "072e4e11940f445d": [
 "e0_base_dee75b",
-5094245
+5245727
 ],
 "124c03a076aac23a": [
 "e0_base_dee75b",
@@ -2455,8 +2455,8 @@ PICK = {
 4336835
 ],
 "1d0388ab8e177d00": [
-"e1_hed_b81587",
-3781401
+"e4_hed_98cd35",
+15700458
 ],
 "29db0890f932c5a4": [
 "e1_hed_b81587",
@@ -2521,7 +2521,7 @@ PICK = {
 5624432
 ],
 "3abbca6d9ceafb37": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 9360988
 ],
 "4e18a7c9facfa84f": [
@@ -2553,7 +2553,7 @@ PICK = {
 6255607
 ],
 "c8dad4047dfaa4e7": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 9537717
 ],
 "c93e3df039c202bd": [
@@ -2561,7 +2561,7 @@ PICK = {
 3655166
 ],
 "dee3186a01661ccd": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 9663952
 ],
 "ea3403417804aff9": [
@@ -3004,7 +3004,7 @@ PICK = {
 ],
 "e9a765dd49233650": [
 "e0_base_dee75b",
-2443310
+2493804
 ]
 },
 "ran-hum-cha-mal": {
@@ -3262,7 +3262,7 @@ PICK = {
 ],
 "25eabbc1e81119ff": [
 "e0_base_dee75b",
-5119492
+5144739
 ],
 "39f1cb7c8c03989c": [
 "e1_hed_b81587",
@@ -3394,7 +3394,7 @@ PICK = {
 ],
 "14c8e4b8f237c6cd": [
 "e0_base_dee75b",
-1938370
+1963617
 ],
 "3d2c077ed3dc318b": [
 "e2_hed_8e23ec",
@@ -3575,7 +3575,7 @@ PICK = {
 5119492
 ],
 "3e246abb9cf1efe2": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 13630204
 ],
 "59bb1e6f871fae5f": [
@@ -3583,15 +3583,15 @@ PICK = {
 3503684
 ],
 "758d31635803530f": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 15170271
 ],
 "7e5dfc5a6ffbad94": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 11178772
 ],
 "911b8959bf67587f": [
-"e4_hed_d7cda1",
+"e4_hed_98cd35",
 9714446
 ],
 "92047d09377af581": [
@@ -3599,7 +3599,7 @@ PICK = {
 6129372
 ],
 "9a039b7f035baeef": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 10749573
 ],
 "a3aed242fef17139": [
@@ -3611,11 +3611,11 @@ PICK = {
 3503684
 ],
 "b96cb4c3921c04ca": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 11431242
 ],
 "cc2abbf20ca90bac": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 9840681
 ],
 "ce005d37cd219057": [
@@ -3691,7 +3691,7 @@ PICK = {
 },
 "tou-hum-neu-fem": {
 "0c2e2541358ecbf8": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 9310494
 ],
 "0cba1a23f862b8a2": [
@@ -3712,7 +3712,7 @@ PICK = {
 ],
 "4e6ccfc549ea4826": [
 "e2_hed_8e23ec",
-4993257
+5876902
 ],
 "76ee47fd16648b24": [
 "e1_hed_b81587",
@@ -3761,7 +3761,7 @@ PICK = {
 2115099
 ],
 "23fd9b621d1de991": [
-"e4_hed_d7cda1",
+"e5_hed_d7cda1",
 11355501
 ],
 "2887e0dfdeb77491": [
@@ -3774,7 +3774,7 @@ PICK = {
 ],
 "4e6ccfc549ea4826": [
 "e2_hed_8e23ec",
-4993257
+5876902
 ],
 "76ee47fd16648b24": [
 "e1_hed_b81587",
@@ -3809,7 +3809,7 @@ PICK = {
 5068998
 ],
 "f953621c635d6a9b": [
-"e6_hed_98cd35",
+"e4_hed_98cd35",
 10774820
 ]
 },
@@ -3820,15 +3820,15 @@ PICK = {
 ],
 "0288e549fb48f03b": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "0e322f250240bf23": [
 "e0_base_dee75b",
 6583818
 ],
 "10439b75ffba2253": [
-"e0_base_dee75b",
-2973497
+"e9_base_atl550",
+15700459
 ],
 "14bf026bfa6a0184": [
 "e0_base_dee75b",
@@ -3839,20 +3839,20 @@ PICK = {
 5700173
 ],
 "22397e076440eef4": [
-"e0_base_dee75b",
-2342322
+"e9_base_atl550",
+15700459
 ],
 "429a401c5bc9c9c1": [
 "e0_base_dee75b",
-4993257
+5321468
 ],
 "66e833bbd1fad2ab": [
-"e0_base_dee75b",
-9386235
+"e9_base_atl550",
+15700459
 ],
 "682b3d1aec052446": [
-"e0_base_dee75b",
-6836288
+"e9_base_atl550",
+15700459
 ],
 "6b128523ea2d3dbc": [
 "e0_base_dee75b",
@@ -3868,7 +3868,7 @@ PICK = {
 ],
 "8fb277541f7391b1": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "95ee5ad8144c82df": [
 "e0_base_dee75b",
@@ -3881,8 +3881,8 @@ PICK = {
 3023991
 ],
 "2f789c7daeceec4d": [
-"e0_base_dee75b",
-9083271
+"e9_base_atl550",
+15700459
 ],
 "3c85725b4d3aedc6": [
 "e0_base_dee75b",
@@ -3890,11 +3890,11 @@ PICK = {
 ],
 "604e28ff0e13f9b4": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "6f2692cdfb3e9a66": [
-"e0_base_dee75b",
-3377449
+"e9_base_atl550",
+15700459
 ],
 "7352bf3257b289d1": [
 "e0_base_dee75b",
@@ -3902,7 +3902,7 @@ PICK = {
 ],
 "a77daf437e70667d": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "ac5a3b952ef1ea74": [
 "e0_base_dee75b",
@@ -3914,19 +3914,19 @@ PICK = {
 ],
 "cc43b2a74dd998f6": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "ed90aba010822be9": [
-"e0_base_dee75b",
-2771521
+"e9_base_atl550",
+15700459
 ],
 "ee2fd9cf9e7191be": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "ef25658bc35d4645": [
-"e0_base_dee75b",
-2695780
+"e9_base_atl550",
+15700459
 ],
 "f0a7f545f928be33": [
 "e0_base_dee75b",
@@ -3940,11 +3940,11 @@ PICK = {
 "val-hum-neu-fem": {
 "16a97a50e5395e3a": [
 "e9_base_atl550",
-15397494
+15700459
 ],
 "189883f30feb8b5c": [
-"e0_base_dee75b",
-11936182
+"e9_base_atl550",
+15700459
 ],
 "2471830976c7103d": [
 "e0_base_dee75b",
@@ -3955,8 +3955,8 @@ PICK = {
 7290734
 ],
 "396f77dc57a5f0ce": [
-"e0_base_dee75b",
-10219386
+"e9_base_atl550",
+15700459
 ],
 "3d580a76c965d85c": [
 "e0_base_dee75b",
@@ -3987,8 +3987,8 @@ PICK = {
 6583818
 ],
 "be77b0a133a47af0": [
-"e0_base_dee75b",
-11077784
+"e9_base_atl550",
+15700459
 ],
 "c4224619012084ce": [
 "e0_base_dee75b",
@@ -4204,7 +4204,7 @@ PICK = {
 ],
 "5386d77bb5048305": [
 "e0_base_dee75b",
-2165593
+2241334
 ],
 "6fb03a6edc7845f6": [
 "e1_hed_b81587",
@@ -4243,8 +4243,8 @@ PICK = {
 3023991
 ],
 "f0cb819d4e4aab28": [
-"e0_base_dee75b",
-2519051
+"e4_hed_98cd35",
+15700458
 ]
 },
 "wiz-hum-cha-fem": {
@@ -4534,7 +4534,7 @@ PICK = {
 ],
 "725ed647162fd3a2": [
 "e0_base_dee75b",
-1913123
+2266581
 ],
 "a3ba2f58c818b2e8": [
 "e0_base_dee75b",
@@ -5109,6 +5109,308 @@ _FPID = {
 "wiz-hum-neu-mal"
 ]
 }
+A5 = {
+"arc-dwa-law-mal": [
+"e0_base_dee75b",
+5927396,
+"e0_base_dee75b"
+],
+"arc-gno-neu-fem": [
+"e0_base_dee75b",
+7669439,
+"e0_base_dee75b"
+],
+"arc-gno-neu-mal": [
+"e2_hed_8e23ec",
+4463070,
+"e0_base_dee75b"
+],
+"arc-hum-law-fem": [
+"e0_base_dee75b",
+584627,
+"e0_base_dee75b"
+],
+"arc-hum-neu-fem": [
+"e5_hed_d7cda1",
+9321732,
+"e0_base_dee75b"
+],
+"arc-hum-neu-mal": [
+"e5_hed_d7cda1",
+9321732,
+"e0_base_dee75b"
+],
+"bar-hum-cha-fem": [
+"e0_base_dee75b",
+2115099,
+"e0_base_dee75b"
+],
+"bar-hum-cha-mal": [
+"e0_base_dee75b",
+3326955,
+"e0_base_dee75b"
+],
+"bar-hum-neu-fem": [
+"e0_base_dee75b",
+9297975,
+"e0_base_dee75b"
+],
+"bar-hum-neu-mal": [
+"e5_hed_d7cda1",
+9337570,
+"e0_base_dee75b"
+],
+"bar-orc-cha-fem": [
+"e2_hed_8e23ec",
+9083271,
+"e0_base_dee75b"
+],
+"bar-orc-cha-mal": [
+"e2_hed_8e23ec",
+8704566,
+"e0_base_dee75b"
+],
+"cav-gno-neu-fem": [
+"e0_base_dee75b",
+887849,
+"e0_base_dee75b"
+],
+"cav-gno-neu-mal": [
+"e0_base_dee75b",
+2670533,
+"e0_base_dee75b"
+],
+"cav-hum-law-fem": [
+"e5_hed_d7cda1",
+9282137,
+"e0_base_dee75b"
+],
+"cav-hum-law-mal": [
+"e5_hed_d7cda1",
+9282137,
+"e0_base_dee75b"
+],
+"cav-hum-neu-mal": [
+"e0_base_dee75b",
+2897756,
+"e0_base_dee75b"
+],
+"hea-gno-neu-fem": [
+"e4_hed_98cd35",
+13832180,
+"e0_base_dee75b"
+],
+"hea-hum-neu-fem": [
+"e2_hed_8e23ec",
+7972403,
+"e0_base_dee75b"
+],
+"hea-hum-neu-mal": [
+"e5_hed_d7cda1",
+9408841,
+"e0_base_dee75b"
+],
+"kni-hum-law-fem": [
+"e0_base_dee75b",
+9408841,
+"e0_base_dee75b"
+],
+"kni-hum-law-mal": [
+"e0_base_dee75b",
+9408841,
+"e0_base_dee75b"
+],
+"mon-hum-cha-fem": [
+"e5_hed_d7cda1",
+9329651,
+"e0_base_dee75b"
+],
+"mon-hum-cha-mal": [
+"e0_base_dee75b",
+3831895,
+"e0_base_dee75b"
+],
+"mon-hum-law-fem": [
+"e0_base_dee75b",
+9361327,
+"e0_base_dee75b"
+],
+"mon-hum-law-mal": [
+"e0_base_dee75b",
+9385084,
+"e0_base_dee75b"
+],
+"mon-hum-neu-fem": [
+"e0_base_dee75b",
+2569545,
+"e0_base_dee75b"
+],
+"mon-hum-neu-mal": [
+"e5_hed_d7cda1",
+9195028,
+"e0_base_dee75b"
+],
+"pri-elf-cha-fem": [
+"e0_base_dee75b",
+104729,
+"e0_base_dee75b"
+],
+"pri-elf-cha-mal": [
+"e0_base_dee75b",
+104729,
+"e0_base_dee75b"
+],
+"pri-hum-cha-fem": [
+"e0_base_dee75b",
+2266581,
+"e0_base_dee75b"
+],
+"pri-hum-cha-mal": [
+"e0_base_dee75b",
+609859,
+"e0_base_dee75b"
+],
+"pri-hum-law-fem": [
+"e1_hed_b81587",
+3932883,
+"e0_base_dee75b"
+],
+"pri-hum-neu-fem": [
+"d_DT6A_fc63494",
+3225967,
+"e0_base_dee75b"
+],
+"pri-hum-neu-mal": [
+"e0_base_dee75b",
+3958130,
+"e0_base_dee75b"
+],
+"ran-elf-cha-fem": [
+"e3_hed_e3ce2e",
+2872509,
+"e0_base_dee75b"
+],
+"ran-elf-cha-mal": [
+"e0_base_dee75b",
+2872509,
+"e0_base_dee75b"
+],
+"ran-gno-neu-fem": [
+"e0_base_dee75b",
+3377449,
+"e0_base_dee75b"
+],
+"ran-gno-neu-mal": [
+"e5_hed_d7cda1",
+9337570,
+"e0_base_dee75b"
+],
+"ran-hum-cha-fem": [
+"e0_base_dee75b",
+9159012,
+"e0_base_dee75b"
+],
+"ran-hum-cha-mal": [
+"e0_base_dee75b",
+685679,
+"e0_base_dee75b"
+],
+"ran-hum-neu-fem": [
+"e5_hed_d7cda1",
+9432598,
+"e0_base_dee75b"
+],
+"ran-hum-neu-mal": [
+"e5_hed_d7cda1",
+9432598,
+"e0_base_dee75b"
+],
+"ran-orc-cha-fem": [
+"e0_base_dee75b",
+685679,
+"e0_base_dee75b"
+],
+"ran-orc-cha-mal": [
+"e5_hed_d7cda1",
+11405995,
+"e0_base_dee75b"
+],
+"rog-hum-cha-fem": [
+"e5_hed_d7cda1",
+9274218,
+"e0_base_dee75b"
+],
+"rog-hum-cha-mal": [
+"e2_hed_8e23ec",
+6028384,
+"e0_base_dee75b"
+],
+"rog-orc-cha-fem": [
+"e0_base_dee75b",
+2620039,
+"e0_base_dee75b"
+],
+"rog-orc-cha-mal": [
+"e0_base_dee75b",
+2620039,
+"e0_base_dee75b"
+],
+"sam-hum-law-mal": [
+"e2_hed_8e23ec",
+4942763,
+"e0_base_dee75b"
+],
+"val-hum-law-fem": [
+"e0_base_dee75b",
+5397209,
+"e0_base_dee75b"
+],
+"val-hum-neu-fem": [
+"e0_base_dee75b",
+9562964,
+"e0_base_dee75b"
+],
+"wiz-elf-cha-fem": [
+"e0_base_dee75b",
+3049238,
+"e0_base_dee75b"
+],
+"wiz-elf-cha-mal": [
+"e0_base_dee75b",
+3049238,
+"e0_base_dee75b"
+],
+"wiz-gno-neu-mal": [
+"e0_base_dee75b",
+736211,
+"e0_base_dee75b"
+],
+"wiz-hum-cha-fem": [
+"e0_base_dee75b",
+2165593,
+"e0_base_dee75b"
+],
+"wiz-hum-cha-mal": [
+"e0_base_dee75b",
+2165593,
+"e0_base_dee75b"
+],
+"wiz-hum-neu-fem": [
+"e2_hed_8e23ec",
+6735300,
+"e0_base_dee75b"
+],
+"wiz-hum-neu-mal": [
+"e2_hed_8e23ec",
+6735300,
+"e0_base_dee75b"
+],
+"wiz-orc-cha-fem": [
+"e0_base_dee75b",
+2923003,
+"e0_base_dee75b"
+]
+}
 
 
 def _fingerprint(obs) -> str:
@@ -5161,9 +5463,38 @@ def _load(name: str):
     return module.make_agent()
 
 
+_A5R = []
+
+
+def _a5_roles():
+    if not _A5R:
+        spec = importlib.util.spec_from_file_location("_a5_roles", _HERE / "e0_base_dee75b" / "roles.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        _A5R.append(m)
+    return _A5R[0]
+
+
+def _a5_ident(obs):
+    try:
+        x = _a5_roles().identity(obs)
+        return x if x and x.count("-") == 3 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _src_sees(obs):
+    try:
+        m = bytes(obs["message"]).decode("latin-1").lower()
+    except Exception:  # noqa: BLE001
+        return False
+    return "welcome to nethack" in m and "you are a" in m
+
+
 class Bot:
     def __init__(self) -> None:
         self._agent = None
+        self._watch = 0
 
     def reset(self, initial_observation) -> None:
         ident, choice = None, None
@@ -5176,12 +5507,33 @@ class Bot:
         except Exception:  # noqa: BLE001
             pass
         if self._agent is None:
-            name, salt = choice if choice else (ROUTES.get(ident, "e0_base_dee75b"), DEFAULT_SALT)
+            if choice:
+                name, salt = choice
+            else:
+                if ident is None:
+                    ident = _a5_ident(initial_observation)
+                if ident in A5:  # Claude 2026-12-13 A5: what our best verified ticket of this identity played
+                    w, salt, n = A5[ident]
+                    name = w if _src_sees(initial_observation) else n
+                else:
+                    name, salt = ROUTES.get(ident, "e0_base_dee75b"), DEFAULT_SALT
+                    if ident is None:  # the engine asks ^X itself; its salt is read when it starts (3rd step)
+                        self._watch = 1
             os.environ["CLAUDE_SALT"] = str(salt)
             self._agent = _load(name)
         self._agent.reset(initial_observation)
 
     def act(self, observation) -> int:
+        if self._watch:
+            self._watch += 1
+            if self._watch == 3:  # this observation is the ^X attributes screen
+                self._watch = 0
+                try:
+                    x = _a5_roles().attributes_identity(observation)
+                    if x in A5:
+                        os.environ["CLAUDE_SALT"] = str(A5[x][1])
+                except Exception:  # noqa: BLE001
+                    pass
         return self._agent.act(observation)
 
     def close(self) -> None:

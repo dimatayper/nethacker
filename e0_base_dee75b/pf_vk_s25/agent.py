@@ -35,7 +35,7 @@ class Agent:
     def __init__(self, env, seed=0, verbose=False, panic_on_errors=False):
         self.env = env
         self.verbose = verbose
-        self.rng = np.random.RandomState(seed + int(__import__("os").environ.get("CLAUDE_SALT", "15397494")))
+        self.rng = np.random.RandomState(seed + int(__import__("os").environ.get("CLAUDE_SALT", "15700459")))
         self.panic_on_errors = panic_on_errors
         self.all_panics = []
 
